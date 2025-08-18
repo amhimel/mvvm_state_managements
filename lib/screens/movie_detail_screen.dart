@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:mvvm_statemanagements/constants/my_app_constants.dart';
 import 'package:mvvm_statemanagements/widgets/cached_image.dart';
+import '../models/movie_model.dart';
 import '../widgets/favorite_btn_widget.dart';
 import '../widgets/genres_widget.dart';
 
 class MovieDetailScreen extends StatelessWidget {
-  const MovieDetailScreen({super.key});
+  const MovieDetailScreen({
+    super.key,
+    //required this.movieModel
+  });
+  //final MovieModel movieModel;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +23,7 @@ class MovieDetailScreen extends StatelessWidget {
               height: size.height * 0.45,
               width: double.infinity,
               child: CachedImageWidget(
-                imageUrl: MyAppConstants.myImageUrl,
+                imageUrl: MyAppConstants.myImageUrl,//'${MyAppConstants.imagePath}${movieModel.backdropPath!}',
                 errorWidget: (context, url, error) =>
                     const Icon(Icons.error, size: 50, color: Colors.red),
                 fit: BoxFit.cover,
@@ -43,8 +48,8 @@ class MovieDetailScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const SizedBox(height: 25),
-                                const Text(
-                                  "Movie Title",
+                                 Text(
+                                  'movieModel.title!',
                                   maxLines: 2,
                                   style: TextStyle(
                                     // color: Theme.of(context).textSelectionColor,
@@ -64,19 +69,25 @@ class MovieDetailScreen extends StatelessWidget {
                                       size: 20,
                                     ),
                                     SizedBox(width: 5),
-                                    Text("9/10"),
+                                    Text(
+                                      '8/10'
+                                        //"${movieModel.voteAverage?.toStringAsFixed(1)}/10"
+
+                                    ),
                                     Spacer(),
                                     Text(
-                                      "Release Date",
+                                      'movieModel.releaseDate!',
                                       style: TextStyle(color: Colors.grey),
                                     ),
                                   ],
                                 ),
                                 const SizedBox(height: 10),
-                                const GenresListWidget(),
+                                GenresListWidget(
+                                  //movieModel: movieModel,
+                                ),
                                 const SizedBox(height: 15),
                                 Text(
-                                  "A handwritten manuscript of Dante Alighieri's poem The Divine Comedy makes its way from a priest to a mob boss in New York City, where it is taken by Nick Tosches after. he's asked to verify its authenticity. " * 2,
+                                  'movieModel.overview!',
                                   textAlign: TextAlign.justify,
                                   style: const TextStyle(
                                     fontSize: 18.0,
@@ -96,9 +107,11 @@ class MovieDetailScreen extends StatelessWidget {
                             color: Theme.of(context).cardColor,
                             shape: BoxShape.circle,
                           ),
-                          child: const Padding(
-                            padding: EdgeInsets.all(6.0),
-                            child: FavoriteBtnWidget(),
+                          child: Padding(
+                            padding: const EdgeInsets.all(6.0),
+                            child: FavoriteBtnWidget(
+                              //movieModel: movieModel,
+                            ),
                           ),
                       ),
                       )
