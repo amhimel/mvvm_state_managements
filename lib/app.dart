@@ -17,7 +17,7 @@ class App extends StatelessWidget {
       title: "MVVM State Management",
       debugShowCheckedModeBanner: false,
       theme: MyAppTheme.lightTheme,
-      home: MovieScreen(),
+      home: SplashScreen(),
     );
   }
 }
