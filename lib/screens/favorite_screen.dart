@@ -29,7 +29,7 @@ class FavoriteScreen extends StatelessWidget {
         body: ListView.builder(
           itemCount: 10,
             itemBuilder: (context ,  index){
-              return Text("data"); //MoviesWidget();
+              return MoviesWidget(); //Text("data");
 
             }
         ),

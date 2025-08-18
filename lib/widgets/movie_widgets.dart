@@ -10,9 +10,12 @@ import '../services/navigation_service.dart';
 import 'cached_image.dart';
 
 class MoviesWidget extends StatelessWidget {
-  const MoviesWidget({super.key, required this.movieModel});
+  const MoviesWidget({
+    super.key,
+    //required this.movieModel
+  });
 
-  final MovieModel movieModel;
+  //final MovieModel movieModel;
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +29,10 @@ class MoviesWidget extends StatelessWidget {
           onTap: () {
             // TODO: Navigate To The Movie Details Screen
             getIt<NavigationService>().navigate(
-              MovieDetailScreen(movieModel: movieModel),
+              MovieDetailScreen(
+                  //movieModel: movieModel
+              ),
             );
-            //Navigator.push(context, MaterialPageRoute(builder: (context) => const MovieDetailScreen()));
           },
           child: Padding(
             padding: const EdgeInsets.all(8.0),
@@ -38,12 +42,10 @@ class MoviesWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   //image border radius implementation
-                  Hero(
-                    tag: movieModel.id!,
-                    child: ClipRRect(
+                  ClipRRect(
                       borderRadius: BorderRadius.circular(12.0),
                       child: CachedImageWidget(
-                        imageUrl: '${MyAppConstants.imagePath}${movieModel.backdropPath!}',
+                        imageUrl: MyAppConstants.myImageUrl,//'${MyAppConstants.imagePath}${movieModel.backdropPath!}',
                         width: 100,
                         height: 150,
                         fit: BoxFit.cover,
@@ -54,14 +56,14 @@ class MoviesWidget extends StatelessWidget {
                         ),
                       ),
                     ),
-                  ),
+
                   SizedBox(width: 10),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          movieModel.title!,
+                          "movieModel.title!",
                           style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
@@ -72,12 +74,16 @@ class MoviesWidget extends StatelessWidget {
                           children: [
                             Icon(Icons.star, color: Colors.amber, size: 20),
                             SizedBox(width: 5),
-                            Text("${movieModel.voteAverage?.toStringAsFixed(1)}/10"),
+                            Text("8/10"
+                                //"${movieModel.voteAverage?.toStringAsFixed(1)}/10"
+                            ),
                           ],
                         ),
                         const SizedBox(height: 10),
                         // TODO: Add the genres widget
-                        GenresListWidget(movieModel: movieModel,),
+                        GenresListWidget(
+                          //movieModel: movieModel,
+                        ),
                         Row(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -89,11 +95,14 @@ class MoviesWidget extends StatelessWidget {
                             ),
                             const SizedBox(width: 5),
                             Text(
-                              movieModel.releaseDate!,
+                              //movieModel.releaseDate!,
+                              '',
                               style: TextStyle(color: Colors.grey),
                             ),
                             const Spacer(),
-                            FavoriteBtnWidget(movieModel: movieModel,),
+                            FavoriteBtnWidget(
+                              //movieModel: movieModel,
+                              ),
                           ],
                         ),
                       ],

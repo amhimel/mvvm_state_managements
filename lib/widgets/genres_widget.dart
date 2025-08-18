@@ -5,14 +5,17 @@ import 'package:mvvm_statemanagements/models/movie_model.dart';
 import 'package:mvvm_statemanagements/utill/genres_util.dart';
 
 class GenresListWidget extends StatelessWidget {
-  const GenresListWidget({super.key, required this.movieModel});
+  const GenresListWidget({
+    super.key,
+    //required this.movieModel
+  });
 
-  final MovieModel movieModel;
+  //final MovieModel movieModel;
 
   @override
   Widget build(BuildContext context) {
-    List<MovieGenres> movieGenres = GenresUtil.movieGenresNames(
-      movieModel.genreIds!,
+    List<MovieGenres> movieGenres = GenresUtil.movieGenresNames(  []
+     // movieModel.genreIds!,
     );
     return Wrap(
       children: List.generate(

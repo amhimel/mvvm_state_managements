@@ -5,7 +5,8 @@ import '../services/init_getit.dart';
 class GenresUtil {
   static List<MovieGenres> movieGenresNames(List<int> genresId) {
     final _movieRepository = getIt<MoviesRepo>();
-    final cacheGenres = _movieRepository.cacheGenres;
+    //final cacheGenres = _movieRepository.cacheGenres;
+    final cacheGenres = [];
     final List<MovieGenres> genresNames = [];
     for (var genresId in genresId) {
       var genres = cacheGenres.firstWhere(

@@ -6,8 +6,11 @@ import '../widgets/favorite_btn_widget.dart';
 import '../widgets/genres_widget.dart';
 
 class MovieDetailScreen extends StatelessWidget {
-  const MovieDetailScreen({super.key, required this.movieModel});
-  final MovieModel movieModel;
+  const MovieDetailScreen({
+    super.key,
+    //required this.movieModel
+  });
+  //final MovieModel movieModel;
 
   @override
   Widget build(BuildContext context) {
@@ -16,17 +19,14 @@ class MovieDetailScreen extends StatelessWidget {
       body: SafeArea(
         child: Stack(
           children: [
-            Hero(
-              tag: movieModel.id!,
-              child: SizedBox(
-                height: size.height * 0.45,
-                width: double.infinity,
-                child: CachedImageWidget(
-                  imageUrl: '${MyAppConstants.imagePath}${movieModel.backdropPath!}',
-                  errorWidget: (context, url, error) =>
-                      const Icon(Icons.error, size: 50, color: Colors.red),
-                  fit: BoxFit.cover,
-                ),
+            SizedBox(
+              height: size.height * 0.45,
+              width: double.infinity,
+              child: CachedImageWidget(
+                imageUrl: MyAppConstants.myImageUrl,//'${MyAppConstants.imagePath}${movieModel.backdropPath!}',
+                errorWidget: (context, url, error) =>
+                    const Icon(Icons.error, size: 50, color: Colors.red),
+                fit: BoxFit.cover,
               ),
             ),
             SingleChildScrollView(
@@ -49,7 +49,7 @@ class MovieDetailScreen extends StatelessWidget {
                               children: [
                                 const SizedBox(height: 25),
                                  Text(
-                                  movieModel.title!,
+                                  'movieModel.title!',
                                   maxLines: 2,
                                   style: TextStyle(
                                     // color: Theme.of(context).textSelectionColor,
@@ -69,19 +69,25 @@ class MovieDetailScreen extends StatelessWidget {
                                       size: 20,
                                     ),
                                     SizedBox(width: 5),
-                                    Text("${movieModel.voteAverage?.toStringAsFixed(1)}/10"),
+                                    Text(
+                                      '8/10'
+                                        //"${movieModel.voteAverage?.toStringAsFixed(1)}/10"
+
+                                    ),
                                     Spacer(),
                                     Text(
-                                      movieModel.releaseDate!,
+                                      'movieModel.releaseDate!',
                                       style: TextStyle(color: Colors.grey),
                                     ),
                                   ],
                                 ),
                                 const SizedBox(height: 10),
-                                GenresListWidget(movieModel: movieModel,),
+                                GenresListWidget(
+                                  //movieModel: movieModel,
+                                ),
                                 const SizedBox(height: 15),
                                 Text(
-                                  movieModel.overview!,
+                                  'movieModel.overview!',
                                   textAlign: TextAlign.justify,
                                   style: const TextStyle(
                                     fontSize: 18.0,
@@ -103,7 +109,9 @@ class MovieDetailScreen extends StatelessWidget {
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(6.0),
-                            child: FavoriteBtnWidget(movieModel: movieModel,),
+                            child: FavoriteBtnWidget(
+                              //movieModel: movieModel,
+                            ),
                           ),
                       ),
                       )
