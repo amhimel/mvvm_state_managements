@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mvvm_statemanagements/constants/theme_data.dart';
+import 'package:mvvm_statemanagements/provider/favorite_provider.dart';
+import 'package:mvvm_statemanagements/provider/movie_provider.dart';
 import 'package:mvvm_statemanagements/provider/theme_provider.dart';
 import 'package:mvvm_statemanagements/screens/movie_screen.dart';
 import 'package:mvvm_statemanagements/screens/splash_screen.dart';
@@ -17,20 +19,27 @@ class App extends StatelessWidget {
     //final themeProvider = Provider.of<ThemeProvider>(context);
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(
+        ChangeNotifierProvider<ThemeProvider>(
           create: (_) => ThemeProvider() /*..loadTheme() */,
+        ),
+        ChangeNotifierProvider<MoviesProvider>(
+          create: (_) => MoviesProvider() /*..loadTheme() */,
+        ),
+        ChangeNotifierProvider(
+          create: (_) => FavoriteProvider() /*..loadTheme() */,
         ),
       ],
       child: Consumer(
-        builder: (context , ThemeProvider themeProvider, child) {
+        builder: (context, ThemeProvider themeProvider, child) {
           return MaterialApp(
-            navigatorKey:  getIt<NavigationService>().navigatorKey,   //navigationKey,
+            navigatorKey: getIt<NavigationService>().navigatorKey,
+            //navigationKey,
             title: "MVVM State Management",
             debugShowCheckedModeBanner: false,
             theme: themeProvider.themeData,
-            home: MovieScreen(),//SplashScreen(),
+            home: SplashScreen(),
           );
-        }
+        },
       ),
     );
   }

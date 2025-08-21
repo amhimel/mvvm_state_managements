@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mvvm_statemanagements/constants/my_app_constants.dart';
 import 'package:mvvm_statemanagements/widgets/cached_image.dart';
+import 'package:provider/provider.dart';
 import '../models/movie_model.dart';
 import '../widgets/favorite_btn_widget.dart';
 import '../widgets/genres_widget.dart';
@@ -14,19 +15,23 @@ class MovieDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final moviesModelProvider = Provider.of<MovieModel>(context);
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
       body: SafeArea(
         child: Stack(
           children: [
-            SizedBox(
-              height: size.height * 0.45,
-              width: double.infinity,
-              child: CachedImageWidget(
-                imageUrl: MyAppConstants.myImageUrl,//'${MyAppConstants.imagePath}${movieModel.backdropPath!}',
-                errorWidget: (context, url, error) =>
-                    const Icon(Icons.error, size: 50, color: Colors.red),
-                fit: BoxFit.cover,
+            Hero(
+              tag: moviesModelProvider.id!,
+              child: SizedBox(
+                height: size.height * 0.45,
+                width: double.infinity,
+                child: CachedImageWidget(
+                  imageUrl: '${MyAppConstants.imagePath}${moviesModelProvider.backdropPath!}',
+                  errorWidget: (context, url, error) =>
+                      const Icon(Icons.error, size: 50, color: Colors.red),
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             SingleChildScrollView(
@@ -49,10 +54,9 @@ class MovieDetailScreen extends StatelessWidget {
                               children: [
                                 const SizedBox(height: 25),
                                  Text(
-                                  'movieModel.title!',
+                                  moviesModelProvider.originalTitle!,
                                   maxLines: 2,
                                   style: TextStyle(
-                                    // color: Theme.of(context).textSelectionColor,
                                     fontSize: 28.0,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -70,24 +74,23 @@ class MovieDetailScreen extends StatelessWidget {
                                     ),
                                     SizedBox(width: 5),
                                     Text(
-                                      '8/10'
-                                        //"${movieModel.voteAverage?.toStringAsFixed(1)}/10"
+                                        "${moviesModelProvider.voteAverage?.toStringAsFixed(1)}/10"
 
                                     ),
                                     Spacer(),
                                     Text(
-                                      'movieModel.releaseDate!',
+                                      moviesModelProvider.releaseDate!,
                                       style: TextStyle(color: Colors.grey),
                                     ),
                                   ],
                                 ),
                                 const SizedBox(height: 10),
                                 GenresListWidget(
-                                  //movieModel: movieModel,
+                                  movieModel: moviesModelProvider,
                                 ),
                                 const SizedBox(height: 15),
                                 Text(
-                                  'movieModel.overview!',
+                                  moviesModelProvider.overview!,
                                   textAlign: TextAlign.justify,
                                   style: const TextStyle(
                                     fontSize: 18.0,
@@ -110,7 +113,7 @@ class MovieDetailScreen extends StatelessWidget {
                           child: Padding(
                             padding: const EdgeInsets.all(6.0),
                             child: FavoriteBtnWidget(
-                              //movieModel: movieModel,
+                              movieModel: moviesModelProvider,
                             ),
                           ),
                       ),

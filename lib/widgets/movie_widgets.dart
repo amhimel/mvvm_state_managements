@@ -4,6 +4,7 @@ import 'package:mvvm_statemanagements/constants/my_app_icons.dart';
 import 'package:mvvm_statemanagements/models/movie_model.dart';
 import 'package:mvvm_statemanagements/widgets/favorite_btn_widget.dart';
 import 'package:mvvm_statemanagements/widgets/genres_widget.dart';
+import 'package:provider/provider.dart';
 import '../screens/movie_detail_screen.dart';
 import '../services/init_getit.dart';
 import '../services/navigation_service.dart';
@@ -19,6 +20,7 @@ class MoviesWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final moviesModelProvider = Provider.of<MovieModel>(context);
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Material(
@@ -29,8 +31,11 @@ class MoviesWidget extends StatelessWidget {
           onTap: () {
             // TODO: Navigate To The Movie Details Screen
             getIt<NavigationService>().navigate(
-              MovieDetailScreen(
-                  //movieModel: movieModel
+              ChangeNotifierProvider.value(
+                value: moviesModelProvider,
+                child: MovieDetailScreen(
+                    //movieModel: movieModel
+                ),
               ),
             );
           },
@@ -42,20 +47,23 @@ class MoviesWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   //image border radius implementation
-                  ClipRRect(
-                      borderRadius: BorderRadius.circular(12.0),
-                      child: CachedImageWidget(
-                        imageUrl: MyAppConstants.myImageUrl,//'${MyAppConstants.imagePath}${movieModel.backdropPath!}',
-                        width: 100,
-                        height: 150,
-                        fit: BoxFit.cover,
-                        errorWidget: (context, url, error) => const Icon(
-                          MyAppIcons.iconError,
-                          size: 50,
-                          color: Colors.red,
+                  Hero(
+                    tag: moviesModelProvider.id!,
+                    child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12.0),
+                        child: CachedImageWidget(
+                          imageUrl: '${MyAppConstants.imagePath}${moviesModelProvider.backdropPath!}',
+                          width: 100,
+                          height: 150,
+                          fit: BoxFit.cover,
+                          errorWidget: (context, url, error) => const Icon(
+                            MyAppIcons.iconError,
+                            size: 50,
+                            color: Colors.red,
+                          ),
                         ),
                       ),
-                    ),
+                  ),
 
                   SizedBox(width: 10),
                   Expanded(
@@ -63,7 +71,7 @@ class MoviesWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "movieModel.title!",
+                          moviesModelProvider.originalTitle!,
                           style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
@@ -74,15 +82,14 @@ class MoviesWidget extends StatelessWidget {
                           children: [
                             Icon(Icons.star, color: Colors.amber, size: 20),
                             SizedBox(width: 5),
-                            Text("8/10"
-                                //"${movieModel.voteAverage?.toStringAsFixed(1)}/10"
+                            Text("${moviesModelProvider.voteAverage?.toStringAsFixed(1)}/10"
                             ),
                           ],
                         ),
                         const SizedBox(height: 10),
                         // TODO: Add the genres widget
                         GenresListWidget(
-                          //movieModel: movieModel,
+                          movieModel: moviesModelProvider,
                         ),
                         Row(
                           mainAxisSize: MainAxisSize.max,
@@ -95,13 +102,12 @@ class MoviesWidget extends StatelessWidget {
                             ),
                             const SizedBox(width: 5),
                             Text(
-                              //movieModel.releaseDate!,
-                              '',
+                              moviesModelProvider.releaseDate!,
                               style: TextStyle(color: Colors.grey),
                             ),
                             const Spacer(),
                             FavoriteBtnWidget(
-                              //movieModel: movieModel,
+                              movieModel: moviesModelProvider,
                               ),
                           ],
                         ),

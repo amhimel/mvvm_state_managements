@@ -1,0 +1,46 @@
+import 'dart:developer';
+import 'package:flutter/material.dart';
+import 'package:mvvm_statemanagements/models/movie_genres.dart';
+import 'package:mvvm_statemanagements/repositories/movies_repo.dart';
+import '../models/movie_model.dart';
+import '../services/init_getit.dart';
+
+
+class MoviesProvider with ChangeNotifier {
+  int _currentPage = 1;
+  final List<MovieModel> _moviesList = [];
+  List<MovieModel> get moviesList => _moviesList;
+
+  List<MovieGenres> _genresList = [];
+  List<MovieGenres> get genresList => _genresList;
+
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
+  String _fetchMoviesError = '';
+  String get fetchMoviesError => _fetchMoviesError;
+
+  final MoviesRepo _moviesRepository = getIt<MoviesRepo>();
+
+  Future<void> getMovies() async {
+    _isLoading = true;
+    notifyListeners();
+    try {
+      if (_genresList.isEmpty) {
+        _genresList = await _moviesRepository.fetchGenres();
+      }
+      List<MovieModel> movies =
+      await _moviesRepository.fetchMovies(page: _currentPage);
+      _moviesList.addAll(movies);
+      _currentPage++;
+      _fetchMoviesError = "";
+    } catch (error) {
+      log("An error occured in fetch movies $error");
+      _fetchMoviesError = error.toString();
+      rethrow;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+}
