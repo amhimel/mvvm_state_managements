@@ -2,7 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 class CachedImageWidget extends StatelessWidget {
-  const CachedImageWidget( {super.key,required this.imageUrl, this.width, this.height, this.fit, required Icon Function(dynamic context, dynamic url, dynamic error) errorWidget});
+  const CachedImageWidget({super.key,required this.imageUrl, this.width, this.height, this.fit, required Icon Function(dynamic context, dynamic url, dynamic error) errorWidget});
   final String imageUrl;
   final double? width;
   final double? height;

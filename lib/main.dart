@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mvvm_statemanagements/services/init_getit.dart';
 import 'app.dart';
 
@@ -8,9 +9,9 @@ void main() {
   setupLocator();
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]).then((
-    _,
-  ) async {
+      _,
+      ) async {
     await dotenv.load(fileName: "assets/.env");
-    runApp(const App());
+    runApp(const ProviderScope(child: App()));
   });
 }

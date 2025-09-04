@@ -1,22 +1,25 @@
 import 'dart:developer';
+
 import 'package:flutter/material.dart';
-import 'package:mvvm_statemanagements/constants/theme_data.dart';
-import 'package:mvvm_statemanagements/provider/movie_provider.dart';
-import 'package:mvvm_statemanagements/provider/theme_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mvvm_statemanagements/constants/my_app_icons.dart';
+import 'package:mvvm_statemanagements/models/movie_genres.dart';
+import 'package:mvvm_statemanagements/repositories/movies_repo.dart';
 import 'package:mvvm_statemanagements/screens/favorite_screen.dart';
-import 'package:provider/provider.dart';
-import '../constants/my_app_icons.dart';
+import 'package:mvvm_statemanagements/services/api_service.dart';
+import 'package:mvvm_statemanagements/widgets/movie_widgets.dart';
+import '../enums/theme_enum.dart';
+import '../models/movie_model.dart';
+import '../provider/theme_provider.dart';
 import '../services/init_getit.dart';
 import '../services/navigation_service.dart';
-import '../widgets/movie_widgets.dart';
 
-class MovieScreen extends StatelessWidget {
+class MovieScreen extends /*ConsumerWidget */ StatelessWidget {
   const MovieScreen({super.key});
 
-
   @override
-  Widget build(BuildContext context) {
-    log('Build Rebuild');
+  Widget build(BuildContext context /*, WidgetRef ref */) {
+    //final themeState = ref.watch(themeProvider);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Popular Movie Screen'),
@@ -25,58 +28,32 @@ class MovieScreen extends StatelessWidget {
             icon: const Icon(MyAppIcons.favoriteRound),
             color: Colors.red,
             onPressed: () {
-              log('Navigate to Favorite Screen');
-              getIt<NavigationService>().navigate(FavoriteScreen());
-
+              getIt<NavigationService>().navigate(const FavoriteScreen());
             },
           ),
           Consumer(
-            builder: (context, ThemeProvider themeProvider, child) {
-              log('Button Build Rebuild');
-              return IconButton(
-                icon: themeProvider.themeData == MyAppTheme.darkTheme
-                    ? Icon(MyAppIcons.darkMode)
-                    : Icon(MyAppIcons.lightMode),
+            builder: (context, ref, child) {
+              final themeState = ref.watch(themeProvider);
+             return IconButton(
+                icon: Icon(
+                  themeState == ThemeEnum.dark
+                      ? MyAppIcons.darkMode
+                      : MyAppIcons.lightMode,
+                ),
                 onPressed: () async {
-                  log('Theme toggled');
-                  await themeProvider.toggleTheme();
-                  log('Theme after toggle: ${themeProvider.themeData}');
+                  await ref
+                      .read(themeProvider.notifier)
+                      .toggleTheme(); //themeState.toggleTheme();
                 },
               );
             },
           ),
         ],
       ),
-      body: Consumer(
-        builder: (context, MoviesProvider movieProvider, child) {
-          if (movieProvider.isLoading && movieProvider.moviesList.isEmpty) {
-            return const Center(child: CircularProgressIndicator.adaptive());
-          } else if (movieProvider.fetchMoviesError.isNotEmpty) {
-            return const Center(child: Text('An error found'));
-          }
-          return NotificationListener<ScrollNotification>(
-            onNotification: (ScrollNotification scrollInfo) {
-              if (!movieProvider.isLoading &&
-                  scrollInfo.metrics.pixels ==
-                      scrollInfo.metrics.maxScrollExtent) {
-                log('Fetch more movies');
-                movieProvider.getMovies();
-                return true;
-              }
-              return false;
-            },
-            child: ListView.builder(
-              itemCount: movieProvider.moviesList.length,
-              itemBuilder: (context, index) {
-                return ChangeNotifierProvider.value(
-                  value: movieProvider.moviesList[index],
-                  child: MoviesWidget(
-                    //movieModel: movieProvider.movieList[index],
-                  ),
-                );
-              },
-            ),
-          );
+      body: ListView.builder(
+        itemCount: 10,
+        itemBuilder: (context, index) {
+          return MoviesWidget();
         },
       ),
     );
