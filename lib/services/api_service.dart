@@ -10,7 +10,7 @@ class ApiService {
 
   Future<List<MovieModel>> fetchMovies({int page = 1}) async {
     final url = Uri.parse(
-      "${ApiConstants.baseUrl}/movie/popular?language=en-US&page=1",
+      "${ApiConstants.baseUrl}/movie/popular?language=en-US&$page",
     );
     final response = await http.get(
       url,

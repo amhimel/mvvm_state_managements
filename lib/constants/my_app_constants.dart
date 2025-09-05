@@ -11,6 +11,7 @@ class MyAppConstants {
       'Network error. Please check your connection.';
   static const String defaultServerErrorMessage =
       'Server error. Please try again later.';
+  static const String imagePath = 'https://image.tmdb.org/t/p/w500/';
   static const List<String> genres = [
     'Action',
     'Adventure',

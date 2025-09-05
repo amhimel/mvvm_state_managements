@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mvvm_statemanagements/constants/my_app_icons.dart';
 import 'package:mvvm_statemanagements/models/movie_genres.dart';
+import 'package:mvvm_statemanagements/provider/movie/movie_provider.dart';
 import 'package:mvvm_statemanagements/repositories/movies_repo.dart';
 import 'package:mvvm_statemanagements/screens/favorite_screen.dart';
 import 'package:mvvm_statemanagements/services/api_service.dart';
@@ -34,7 +35,7 @@ class MovieScreen extends /*ConsumerWidget */ StatelessWidget {
           Consumer(
             builder: (context, ref, child) {
               final themeState = ref.watch(themeProvider);
-             return IconButton(
+              return IconButton(
                 icon: Icon(
                   themeState == ThemeEnum.dark
                       ? MyAppIcons.darkMode
@@ -50,10 +51,32 @@ class MovieScreen extends /*ConsumerWidget */ StatelessWidget {
           ),
         ],
       ),
-      body: ListView.builder(
-        itemCount: 10,
-        itemBuilder: (context, index) {
-          return MoviesWidget();
+      body: Consumer(
+        builder: (context, WidgetRef ref, child) {
+          final movieState = ref.watch(moviesProvider);
+          if (movieState.isLoading && movieState.moviesList.isEmpty) {
+            return const Center(child: CircularProgressIndicator.adaptive());
+          } else if (movieState.fetchMoviesError.isNotEmpty) {
+            return const Center(child: Text('An error found'));
+          }
+          return NotificationListener<ScrollNotification>(
+            onNotification: (ScrollNotification scrollInfo) {
+              if (!movieState.isLoading &&
+                  scrollInfo.metrics.pixels ==
+                      scrollInfo.metrics.maxScrollExtent) {
+                log('Fetch more movies');
+                ref.read(moviesProvider.notifier).getMovies();
+                return true;
+              }
+              return false;
+            },
+            child: ListView.builder(
+              itemCount: movieState.moviesList.length,
+              itemBuilder: (context, index) {
+                return MoviesWidget(movieModel: movieState.moviesList[index]);
+              },
+            ),
+          );
         },
       ),
     );

@@ -6,8 +6,13 @@ import '../../repositories/movies_repo.dart';
 import '../../services/init_getit.dart';
 
 final moviesProvider = StateNotifierProvider<MovieProvider, MovieState>(
-      (_) => MovieProvider(),
+  (_) => MovieProvider(),
 );
+// Get current movie by index
+final currentMovie = Provider.family<MovieModel, int>((ref, index) {
+  final movieState = ref.watch(moviesProvider);
+  return movieState.moviesList[index];
+});
 
 class MovieProvider extends StateNotifier<MovieState> {
   MovieProvider() : super(MovieState());
@@ -15,6 +20,8 @@ class MovieProvider extends StateNotifier<MovieState> {
 
   //get movies
   Future<void> getMovies() async {
+    if(state.isLoading)return;
+    log("get movie called.");
     state = state.copyWith(isLoading: true);
     try {
       if (state.genresList.isEmpty) {
@@ -30,11 +37,12 @@ class MovieProvider extends StateNotifier<MovieState> {
         currentPage: state.currentPage + 1,
         fetchMoviesError: '',
       );
+      log("current page : ${state.currentPage}");
     } catch (e) {
       log("An error occurred in fetch movies $e");
       state = state.copyWith(fetchMoviesError: e.toString());
       rethrow;
-    }finally{
+    } finally {
       state = state.copyWith(isLoading: false);
     }
   }

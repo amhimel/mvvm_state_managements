@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mvvm_statemanagements/constants/my_app_constants.dart';
+import 'package:mvvm_statemanagements/models/movie_model.dart';
 import 'package:mvvm_statemanagements/widgets/cached_image.dart';
+import '../provider/movie/movie_provider.dart';
 import '../widgets/favorite_btn_widget.dart';
 import '../widgets/genres_widget.dart';
 
-class MovieDetailScreen extends StatelessWidget {
-  const MovieDetailScreen({super.key});
+class MovieDetailScreen extends ConsumerWidget {
+  const MovieDetailScreen({super.key, required this.movieModel});
+
+  final MovieModel movieModel;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    //final movieModel = ref.watch(currentMovie(index));
     final size = MediaQuery.sizeOf(context);
     return Scaffold(
       body: SafeArea(
@@ -17,24 +23,26 @@ class MovieDetailScreen extends StatelessWidget {
             SizedBox(
               height: size.height * 0.45,
               width: double.infinity,
-              child: CachedImageWidget(
-                imageUrl: MyAppConstants.myImageUrl,
-                errorWidget: (context, url, error) =>
-                    const Icon(Icons.error, size: 50, color: Colors.red),
-                fit: BoxFit.cover,
+              child: Hero(
+                tag: "movie${movieModel.id}",
+                child: CachedImageWidget(
+                  imageUrl:
+                      '${MyAppConstants.imagePath}${movieModel.backdropPath!}',
+                  errorWidget: (context, url, error) =>
+                      const Icon(Icons.error, size: 50, color: Colors.red),
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    height: size.height * 0.4,
-                  ),
+                  SizedBox(height: size.height * 0.4),
                   Stack(
                     children: [
                       Padding(
-                          padding: EdgeInsets.only(top: 25),
+                        padding: EdgeInsets.only(top: 25),
                         child: Material(
                           borderRadius: BorderRadius.circular(20),
                           child: Padding(
@@ -43,8 +51,8 @@ class MovieDetailScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const SizedBox(height: 25),
-                                const Text(
-                                  "Movie Title",
+                                Text(
+                                  movieModel.originalTitle!,
                                   maxLines: 2,
                                   style: TextStyle(
                                     // color: Theme.of(context).textSelectionColor,
@@ -52,9 +60,7 @@ class MovieDetailScreen extends StatelessWidget {
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                const SizedBox(
-                                  height: 8,
-                                ),
+                                const SizedBox(height: 8),
                                 const SizedBox(height: 5.0),
                                 Row(
                                   children: [
@@ -64,10 +70,12 @@ class MovieDetailScreen extends StatelessWidget {
                                       size: 20,
                                     ),
                                     SizedBox(width: 5),
-                                    Text("9/10"),
+                                    Text(
+                                      "${movieModel.voteAverage?.toStringAsFixed(1)}/10",
+                                    ),
                                     Spacer(),
                                     Text(
-                                      "Release Date",
+                                      movieModel.releaseDate!,
                                       style: TextStyle(color: Colors.grey),
                                     ),
                                   ],
@@ -76,17 +84,13 @@ class MovieDetailScreen extends StatelessWidget {
                                 const GenresListWidget(),
                                 const SizedBox(height: 15),
                                 Text(
-                                  "A handwritten manuscript of Dante Alighieri's poem The Divine Comedy makes its way from a priest to a mob boss in New York City, where it is taken by Nick Tosches after. he's asked to verify its authenticity. " * 2,
+                                  movieModel.overview!,
                                   textAlign: TextAlign.justify,
-                                  style: const TextStyle(
-                                    fontSize: 18.0,
-                                  ),
+                                  style: const TextStyle(fontSize: 18.0),
                                 ),
-
                               ],
                             ),
                           ),
-
                         ),
                       ),
                       Align(
@@ -96,21 +100,20 @@ class MovieDetailScreen extends StatelessWidget {
                             color: Theme.of(context).cardColor,
                             shape: BoxShape.circle,
                           ),
-                          child: const Padding(
+                          child: Padding(
                             padding: EdgeInsets.all(6.0),
-                            child: FavoriteBtnWidget(),
+                            child: FavoriteBtnWidget(movieModel: movieModel),
                           ),
+                        ),
                       ),
-                      )
                     ],
                   ),
                 ],
-              )
-
+              ),
             ),
             Positioned(
-                top: 5,
-                left: 5,
+              top: 5,
+              left: 5,
               child: Container(
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
