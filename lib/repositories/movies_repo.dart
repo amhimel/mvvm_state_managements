@@ -12,9 +12,7 @@ class MoviesRepo {
     return await _apiService.fetchMovies(page: page);
   }
 
-  //List<MovieGenres> cacheGenres = [];
   Future<List<MovieGenres>> fetchGenres() async {
-    //return cacheGenres = await _apiService.fetchGenres();
-    return  await _apiService.fetchGenres();
+    return await _apiService.fetchGenres();
   }
 }

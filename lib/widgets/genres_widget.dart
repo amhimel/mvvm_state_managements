@@ -1,22 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mvvm_statemanagements/constants/my_app_constants.dart';
 import 'package:mvvm_statemanagements/models/movie_genres.dart';
 import 'package:mvvm_statemanagements/models/movie_model.dart';
-import 'package:mvvm_statemanagements/utill/genres_util.dart';
+import 'package:mvvm_statemanagements/utils/genre_utils.dart';
 
-class GenresListWidget extends StatelessWidget {
-  const GenresListWidget({
-    super.key,
-    //required this.movieModel
-  });
-
-  //final MovieModel movieModel;
+class GenresListWidget extends ConsumerWidget {
+  const GenresListWidget({super.key, required this.movieModel});
+  final MovieModel movieModel;
 
   @override
-  Widget build(BuildContext context) {
-    List<MovieGenres> movieGenres = GenresUtil.movieGenresNames(  []
-     // movieModel.genreIds!,
-    );
+  Widget build(BuildContext context , WidgetRef ref) {
+    List<MovieGenres> movieGenres = GenreUtils.movieGenresNames(
+        movieModel.genreIds!, ref);
     return Wrap(
       children: List.generate(
         movieGenres.length,

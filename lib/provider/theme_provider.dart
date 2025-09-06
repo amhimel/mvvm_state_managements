@@ -1,31 +1,39 @@
-import 'package:flutter/material.dart';
-import 'package:mvvm_statemanagements/constants/theme_data.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../enums/theme_enum.dart';
 
-class ThemeProvider with ChangeNotifier {
-  ThemeData _themeMode = MyAppTheme.lightTheme;
-  ThemeData get themeData => _themeMode;
-  final String themeKey = 'isDarkMode';
-  ThemeProvider(){
-    loadTheme();
+final themeProvider = StateNotifierProvider<ThemeProvider, ThemeEnum>(
+      (_) => ThemeProvider(),
+);
+
+// final themeProvider = StateNotifierProvider<
+//     ThemeProvider,
+//     ThemeEnum>((ref) {
+//   return ThemeProvider();
+// });
+
+class ThemeProvider extends StateNotifier<ThemeEnum> {
+  final prefsKey = 'isDarkMode';
+
+  ThemeProvider() : super(ThemeEnum.dark) {
+    // Initial theme setup if needed
+    _loadTheme();
+  }
+
+  Future<void> _loadTheme() async {
+    final prefs = await SharedPreferences.getInstance();
+    final isDarkMode = prefs.getBool(prefsKey) ?? true;
+    state = isDarkMode ? ThemeEnum.dark : ThemeEnum.light;
   }
 
   Future<void> toggleTheme() async {
-    final preferences = await SharedPreferences.getInstance();
-    _themeMode = _themeMode == MyAppTheme.darkTheme
-        ? MyAppTheme.lightTheme
-        : MyAppTheme.darkTheme;
-    await preferences.setBool(themeKey, _themeMode == MyAppTheme.darkTheme);
-    notifyListeners();
-  }
-  Future<void> loadTheme() async {
-    final preferences =
-    await SharedPreferences.getInstance();
-    final isDarkMode =
-        preferences.getBool(themeKey) ?? false;
-    _themeMode = isDarkMode
-        ? MyAppTheme.darkTheme
-        : MyAppTheme.lightTheme;
-    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    if (state == ThemeEnum.light) {
+      state = ThemeEnum.dark;
+      await prefs.setBool(prefsKey, true);
+    } else {
+      state = ThemeEnum.light;
+      await prefs.setBool(prefsKey, false);
+    }
   }
 }
