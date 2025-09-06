@@ -35,7 +35,12 @@ class FavoriteScreen extends ConsumerWidget {
         ],
       ),
       body: favoriteState.favoritesList.isEmpty
-          ?  Center(child: Text('No favorite movies added yet.' , style: TextStyle(color: MyAppColors.textColor , fontSize: 18),))
+          ? Center(
+              child: Text(
+                'No favorite movies added yet.',
+                style: TextStyle(color: MyAppColors.textColor, fontSize: 18),
+              ),
+            )
           : ListView.builder(
               itemCount: favoriteState.favoritesList.length,
               itemBuilder: (context, index) {

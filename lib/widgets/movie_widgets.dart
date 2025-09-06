@@ -78,7 +78,7 @@ class MoviesWidget extends ConsumerWidget {
                         ),
                         const SizedBox(height: 10),
                         // TODO: Add the genres widget
-                        GenresListWidget(),
+                        GenresListWidget(movieModel: movieModel,),
                         Row(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,

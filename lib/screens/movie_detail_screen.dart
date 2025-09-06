@@ -81,7 +81,7 @@ class MovieDetailScreen extends ConsumerWidget {
                                   ],
                                 ),
                                 const SizedBox(height: 10),
-                                const GenresListWidget(),
+                                GenresListWidget(movieModel: movieModel,),
                                 const SizedBox(height: 15),
                                 Text(
                                   movieModel.overview!,
